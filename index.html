@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controlla prima di toccare</title>
+<meta name="description" content="Incolla il link che hai ricevuto e scopri se è segnalato, senza aprirlo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pxh2407.github.io/controlla-link/">
+<meta property="og:title" content="Controlla prima di toccare">
+<meta property="og:description" content="Incolla il link che hai ricevuto e scopri se è segnalato, senza aprirlo.">
+<meta property="og:image" content="https://pxh2407.github.io/controlla-link/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+  :root { --fondo:#eef3f1; --carta:#fff; --testo:#14302b; --tenue:#4b655f; --verde:#0b6b57; --bordo:#8aa59e; --avviso:#fff1d2; --avvisoT:#5c3b00; }
+  @media (prefers-color-scheme:dark) { :root { --fondo:#0f1d1a; --carta:#182b27; --testo:#e9f4f0; --tenue:#a9c2bb; --verde:#7fd6bf; --bordo:#5d7a73; --avviso:#45340f; --avvisoT:#ffe6b0; } }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--fondo); color:var(--testo); font:19px/1.5 "Segoe UI",system-ui,sans-serif; padding:28px 16px 48px; }
+  main { max-width:620px; margin:auto; display:grid; gap:20px; }
+  h1 { font-size:2rem; line-height:1.15; } h2 { font-size:1.25rem; margin-bottom:10px; }
+  section { background:var(--carta); border-radius:14px; padding:22px; }
+  label { display:block; margin-bottom:8px; }
+  textarea, input[type=file] { width:100%; font:inherit; color:inherit; background:var(--fondo); border:2px solid var(--bordo); border-radius:10px; padding:12px; }
+  textarea { min-height:96px; resize:vertical; overflow-wrap:anywhere; }
+  button, .bottone { display:inline-block; margin-top:12px; font:inherit; font-weight:700; border:2px solid var(--verde); border-radius:10px; padding:11px 20px; cursor:pointer; background:var(--verde); color:var(--carta); text-decoration:none; }
+  .leggero { background:transparent; color:var(--verde); }
+  :focus-visible { outline:3px solid var(--verde); outline-offset:3px; }
+  .esito { margin-top:16px; overflow-wrap:anywhere; } .esito:empty { display:none; }
+  .avviso { background:var(--avviso); color:var(--avvisoT); border-radius:10px; padding:10px 14px; margin-top:10px; }
+  .nota { color:var(--tenue); font-size:1rem; margin-top:12px; }
+  ol { padding-left:1.4em; margin-bottom:12px; } li { margin-bottom:6px; }
+  dl { margin-top:12px; } dt { font-weight:700; } dd { margin:0 0 12px; }
+  summary { font-weight:700; cursor:pointer; padding:4px 0; } summary + label { margin-top:12px; }
+  .bottoni { margin-bottom:14px; display:flex; flex-wrap:wrap; gap:0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Controlla prima di toccare</h1>
+    <p>Hai ricevuto un link e non sai se fidarti? Controllalo qui, senza aprirlo.</p>
+  </header>
+
+  <section>
+    <h2>1. Controlla il link</h2>
+    <label for="testo">Tieni premuto il messaggio su WhatsApp, scegli Copia e incollalo qui:</label>
+    <textarea id="testo" spellcheck="false" autocomplete="off"></textarea>
+    <button id="controllaLink">Controlla</button>
+    <div id="esitoLink" class="esito" role="status"></div>
+    <p class="nota">Non controllare link personali, come quelli per cambiare password o vedere referti: i risultati di VirusTotal sono pubblici.</p>
+  </section>
+
+  <section>
+    <h2>2. Fatti quattro domande</h2>
+    <ol>
+      <li>Mi aspettavo questo messaggio?</li>
+      <li>Mi mette fretta o paura, oppure promette un premio?</li>
+      <li>Mi chiede password, codici, soldi o i dati della carta?</li>
+      <li>Chi lo manda me lo conferma a voce?</li>
+    </ol>
+    <p>Se una risposta non ti convince, <strong>non toccare il link</strong>, anche se il controllo non trova nulla. Telefona a chi te l'ha mandato, usando il numero che conosci già.</p>
+  </section>
+
+  <section>
+    <h2>3. Hai già toccato il link?</h2>
+    <p>Se hai solo guardato la pagina, di solito basta chiuderla. Altrimenti:</p>
+    <dl>
+      <dt>Hai scritto una password</dt><dd>Cambiala subito, dal sito o dall'app ufficiale.</dd>
+      <dt>Hai dato i dati della carta</dt><dd>Chiama subito la banca, al numero scritto sulla carta.</dd>
+      <dt>Hai dato un codice di WhatsApp</dt><dd>In WhatsApp apri Impostazioni, poi Dispositivi collegati, e scollega quelli che non conosci. Avvisa i tuoi contatti.</dd>
+      <dt>Hai installato qualcosa</dt><dd>Disinstallalo e fatti aiutare da una persona esperta.</dd>
+    </dl>
+    <p class="nota">Per segnalare una truffa c'è la Polizia Postale:</p>
+    <a class="bottone leggero" href="https://www.commissariatodips.it" target="_blank" rel="noopener noreferrer">commissariatodips.it</a>
+  </section>
+
+  <section>
+    <details>
+      <summary>Devi controllare un file?</summary>
+      <label for="file">Scegli il file. Non verrà aperto né inviato.</label>
+      <input type="file" id="file">
+      <div id="esitoFile" class="esito" role="status"></div>
+    </details>
+  </section>
+</main>
+
+<script>
+const VT = "https://www.virustotal.com/gui/";
+const $ = id => document.getElementById(id);
+
+// crea un elemento con testo semplice (mai HTML: il link incollato non è affidabile)
+function el(tag, testo, classe) { const e = document.createElement(tag); e.textContent = testo; if (classe) e.className = classe; return e; }
+function bottone(testo, url, classe = "") {
+  const a = el("a", testo, "bottone " + classe); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
+}
+
+/* ---------- Link ---------- */
+const ABBREVIATI = ["bit.ly","tinyurl.com","t.co","is.gd","cutt.ly","ow.ly","rebrand.ly","goo.gl","shorturl.at","t.ly"];
+
+function trovaLink(t) {
+  const m = t.match(/https?:\/\/[^\s<>"]+/i) || t.match(/(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/?#][^\s<>"]*)?/i);
+  if (!m) return null;
+  let s = m[0].replace(/[.,;:!)\]»]+$/, "");
+  if (!/^https?:/i.test(s)) s = "https://" + s;
+  try { return new URL(s); } catch { return null; }
+}
+function indizi(u) {
+  const a = [], h = u.hostname;
+  if (u.protocol === "http:") a.push("La connessione non è protetta (http): non inserire dati.");
+  if (u.username) a.push("L'indirizzo contiene una @: è un trucco usato per mascherare il sito vero.");
+  if (/^[\d.]+$|^\[/.test(h)) a.push("Al posto del nome del sito c'è un numero: è insolito per un sito serio.");
+  if (h.includes("xn--")) a.push("Il nome contiene caratteri speciali, che possono imitare un sito conosciuto.");
+  if (ABBREVIATI.includes(h.replace(/^www\./, ""))) a.push("È un link abbreviato: nasconde la destinazione vera.");
+  if (/\.(exe|msi|apk|bat|cmd|scr|js|vbs|zip|rar|iso)$/i.test(u.pathname)) a.push("Il link porta direttamente a un file da scaricare.");
+  return a;
+}
+function controllaLink() {
+  const box = $("esitoLink"), u = trovaLink($("testo").value);
+  box.replaceChildren();
+  if (!u) return box.append(el("p", "Non trovo nessun link nel testo. Controlla di averlo incollato tutto."));
+  const p = el("p", "Il sito è: "); p.append(el("strong", u.hostname)); box.append(p);
+  for (const i of indizi(u)) box.append(el("p", i, "avviso"));
+  // VirusTotal vuole l'indirizzo codificato due volte; se non lo conosce, lo analizza subito
+  const riga = el("div", "", "bottoni");
+  riga.append(bottone("Chiedi a VirusTotal", VT + "search/" + encodeURIComponent(encodeURIComponent(u.href))),
+    bottone("Chiedi a Google", "https://transparencyreport.google.com/safe-browsing/search?hl=it&url=" + encodeURIComponent(u.hostname), "leggero"));
+  box.append(riga, el("p", "VirusTotal è in inglese: guarda il numero grande nel cerchio. 0 vuol dire che nessuno ha segnalato il link. Da 1 in su, non aprirlo."),
+    el("p", "Google è in italiano: scendi nella pagina e leggi lo stato del sito."),
+    el("p", "Un risultato pulito è un buon segno, non una garanzia: le truffe nuove possono sfuggire.", "nota"));
+}
+$("controllaLink").onclick = controllaLink;
+
+/* ---------- File: si calcola qui la sua impronta (SHA-256) e si cerca solo quella ---------- */
+$("file").onchange = async e => {
+  const f = e.target.files[0], box = $("esitoFile");
+  box.replaceChildren(); if (!f) return;
+  if (f.size > 1e9) return box.append(el("p", "Il file supera 1 GB: è troppo grande per questa pagina."));
+  box.append(el("p", "Sto calcolando l'impronta del file…"));
+  try {
+    const h = await crypto.subtle.digest("SHA-256", await f.arrayBuffer());
+    if (e.target.files[0] !== f) return;
+    const impronta = [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
+    box.replaceChildren(el("p", "Pronto: " + f.name), bottone("Chiedi a VirusTotal", VT + "file/" + impronta),
+      el("p", "Se compare «Item not found», VirusTotal non conosce ancora il file. Puoi caricarlo tu, ma solo se non contiene dati personali: altri potrebbero vederlo.", "nota"),
+      bottone("Carica su VirusTotal", VT + "home/upload", "leggero"));
+  } catch { box.replaceChildren(el("p", "Non riesco a leggere il file. Riprova, oppure usa Chrome o Edge aggiornati.")); }
+};
+</script>
+</body>
+</html>
