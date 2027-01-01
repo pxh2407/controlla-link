@@ -72,10 +72,12 @@ function schedaLink(u) {
   s.append(el("h2", "Il link può contenere virus?"));
   if (t.length) s.append(el("p", "Meglio non aprirlo", "avviso"), elenco(t));
   const p = el("p", "Porta al sito "); p.append(el("strong", u.hostname)); if (t.length) p.style.marginTop = "10px"; s.append(p);
+  const g = el("p", "Nella pagina che si apre conta il numero nel cerchio in alto:"); g.style.marginTop = "14px";
+  s.append(g, elenco(["0: nessun pericolo segnalato", "1 o più: non aprirlo"]));
+  const e = el("p", "Nell'elenco sotto:"); e.style.marginTop = "12px";
+  s.append(e, elenco(["Spunta verde: ok", "Punto di domanda: ignoralo"]));
   // VirusTotal vuole l'indirizzo codificato due volte; se non lo conosce, lo analizza subito
-  s.append(bottone("Vedi se è pericoloso", "https://www.virustotal.com/gui/search/" + encodeURIComponent(encodeURIComponent(u.href))));
-  const g = el("p", "Guarda il numero nel cerchio:", ""); g.style.marginTop = "14px";
-  s.append(g, elenco(["0: nessun pericolo segnalato", "1 o più: non aprirlo"]),
+  s.append(bottone("Vedi se è pericoloso", "https://www.virustotal.com/gui/search/" + encodeURIComponent(encodeURIComponent(u.href))),
     el("p", "Non usarlo per link personali, come password o referti: il controllo è pubblico.", "nota"));
   return s;
 }
