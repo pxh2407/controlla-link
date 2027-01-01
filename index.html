@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Link o messaggio sospetto?</title>
-<meta name="description" content="Controllalo prima di aprirlo o condividerlo.">
+<title>Verifica link e messaggi</title>
+<meta name="description" content="Incolla quello che hai ricevuto e scopri se puoi fidarti.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://pxh2407.github.io/controlla-link/">
-<meta property="og:title" content="Link o messaggio sospetto?">
-<meta property="og:description" content="Controllalo prima di aprirlo o condividerlo.">
-<meta property="og:image" content="https://pxh2407.github.io/controlla-link/anteprima.png">
+<meta property="og:title" content="Verifica link e messaggi">
+<meta property="og:description" content="Incolla quello che hai ricevuto e scopri se puoi fidarti.">
+<meta property="og:image" content="https://pxh2407.github.io/controlla-link/verifica.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>
@@ -33,7 +32,7 @@
 </head>
 <body>
 <main>
-  <h1>Link o messaggio sospetto?</h1>
+  <h1>Verifica un link o un messaggio</h1>
   <textarea id="testo" aria-label="Link o messaggio da controllare" placeholder="Incollalo qui" spellcheck="false" autocomplete="off"></textarea>
   <button id="controlla">Controlla</button>
   <div id="esito" role="status"></div>
@@ -83,7 +82,7 @@ function schedaLink(u) {
 
 /* ---------- 2. Il messaggio: segnali tipici di catene e truffe (si possono aggiungere righe) ---------- */
 const SEGNALI = [
-  [/inoltra|condividi|fa(i|te)(lo)? girare|manda(lo|telo)?\s+a\s+tutti|diffond|passaparola|a tutti i (tuoi )?contatti|catena/i, "Chiede di inoltrarlo ad altri."],
+  [/inoltra|condividi|fa(i|te)(lo)? girare|manda(lo|telo)?\s+a\s+tutti|diffond|passaparola|a tutti i (tuoi )?contatti|catena|copia e incolla|copiate e incollate/i, "Chiede di inoltrarlo ad altri."],
   [/urgent|subito|immediatamente|entro (oggi|domani|\d+)|ultim[aoie] (ore|ora|giorn|possibilit|avviso)|prima che sia|affrett|scade/i, "Mette fretta."],
   [/hai vinto|vincit|premio|premi\b|regal|gratis|gratuit|buono (spesa|da)|omaggio|in palio|sorpresa/i, "Promette un regalo o una sorpresa."],
   [/password|\bpin\b|codic[ei]|\bcarta\b|\biban\b|bonific|ricaric|postepay|credenzial|versa|pagament/i, "Parla di soldi, codici o password."],
