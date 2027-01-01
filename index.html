@@ -27,6 +27,9 @@
   section { background:var(--carta); border-radius:14px; padding:20px; overflow-wrap:anywhere; }
   .avviso { background:var(--avviso); color:var(--avvisoT); border-radius:10px; padding:10px 14px; font-weight:700; }
   ul { padding-left:1.2em; margin-top:10px; }
+  .cerchio { display:flex; align-items:center; gap:16px; margin:12px 0; font-weight:700; }
+  .cerchio span { flex:none; width:76px; height:76px; border:9px solid #35a67f; border-radius:50%; display:grid; place-items:center; font-size:1.7rem; color:#1f8764; }
+  @media (prefers-color-scheme:dark) { .cerchio span { color:#6fd3b0; } }
   .nota { color:var(--tenue); font-size:1rem; margin-top:12px; }
 </style>
 </head>
@@ -72,10 +75,11 @@ function schedaLink(u) {
   s.append(el("h2", "Il link può contenere virus?"));
   if (t.length) s.append(el("p", "Meglio non aprirlo", "avviso"), elenco(t));
   const p = el("p", "Porta al sito "); p.append(el("strong", u.hostname)); if (t.length) p.style.marginTop = "10px"; s.append(p);
-  const g = el("p", "Nella pagina che si apre conta il numero nel cerchio in alto:"); g.style.marginTop = "14px";
-  s.append(g, elenco(["0: nessun pericolo segnalato", "1 o più: non aprirlo"]));
-  const e = el("p", "Nell'elenco sotto:"); e.style.marginTop = "12px";
-  s.append(e, elenco(["Spunta verde: ok", "Punto di domanda: ignoralo"]));
+  const g = el("p", "Nella pagina che si apre, guarda il cerchio grande in alto:"); g.style.marginTop = "14px";
+  const riga = el("div", "", "cerchio"), testi = el("p", "Verde con 0: nessun pericolo segnalato.");
+  const anello = el("span", "0"); anello.setAttribute("aria-hidden", "true");
+  riga.append(anello, testi);
+  s.append(g, riga, el("p", "Se c'è un altro numero, non aprire il link."));
   // VirusTotal vuole l'indirizzo codificato due volte; se non lo conosce, lo analizza subito
   s.append(bottone("Vedi se è pericoloso", "https://www.virustotal.com/gui/search/" + encodeURIComponent(encodeURIComponent(u.href))),
     el("p", "Non usarlo per link personali, come password o referti: il controllo è pubblico.", "nota"));
